@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Asmit 🎉</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: linear-gradient(-45deg, #ff758c, #ff7eb3, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4 text-center">
+
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="bg-white/95 backdrop-blur-lg shadow-2xl rounded-3xl p-6 sm:p-8 max-w-md w-full">
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-pink-600 mb-4">
+🎂 Happy Birthday Asmit (Yadav Jii)! 🎂
+</h1>
+
+<p class="text-gray-700 mb-6">
+Yadav Jii, may this year bring success, confidence,
+and maybe even courage to talk to someone special 😉
+</p>
+
+<div class="text-6xl mb-6 animate-bounce">🎉💖🌸</div>
+
+<p class="text-gray-600 italic mb-4">
+"From Madhurampur Dehri to Tripura…  
+Dream big, king 👑"
+</p>
+
+<button onclick="celebrate()" 
+class="mt-4 px-6 py-3 bg-pink-600 text-white rounded-xl shadow-lg hover:bg-pink-700 transition w-full">
+🎊 Main Surprise
+</button>
+
+<button onclick="lilyReveal()" 
+class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-xl shadow-lg hover:bg-purple-700 transition w-full">
+🌸 Secret Lily Button
+</button>
+
+<p id="surprise" class="mt-4 text-lg font-semibold text-purple-700 hidden">
+🎉 You are unstoppable, Asmit! Keep shining!
+</p>
+
+<p id="lilyMessage" class="mt-4 text-lg font-semibold text-pink-600 hidden">
+💌 Special Wish:  
+May Lily from Tripura notice your greatness one day 😌🌸  
+Stay confident, legend!
+</p>
+
+</div>
+
+<script>
+function celebrate() {
+  document.getElementById('surprise').classList.remove('hidden');
+
+  confetti({
+    particleCount: 250,
+    spread: 120,
+    origin: { y: 0.6 }
+  });
+
+  startHearts();
+}
+
+function lilyReveal() {
+  document.getElementById('lilyMessage').classList.remove('hidden');
+
+  confetti({
+    particleCount: 150,
+    spread: 100,
+    origin: { y: 0.5 }
+  });
+
+  startHearts();
+}
+
+function startHearts() {
+  for (let i = 0; i < 15; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+}
+</script>
+
+</body>
+</html>
